@@ -60,7 +60,9 @@ const name = 'dsh-memory'
 const inject = ['tools', 'systemPrompt', 'connection', 'webServer', 'llm']
 
 // Reuse the dsh-diary directory: same bytes, new model.
-const HOME = process.env.DSH_HOME ?? join(homedir(), '.dsh')
+// 空串 DSH_HOME 会让所有路径变相对路径（Desktop 里 cwd 就是 profile 目录）。
+const DSH_HOME_ENV = process.env.DSH_HOME
+const HOME = DSH_HOME_ENV !== undefined && DSH_HOME_ENV.length > 0 ? DSH_HOME_ENV : join(homedir(), '.dsh')
 const DIR = HOME + '/diary'
 const FACTS = DIR + '/profiles.json'
 const ENTRIES = DIR + '/entries.jsonl'

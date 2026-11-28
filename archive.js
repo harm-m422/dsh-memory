@@ -13,7 +13,10 @@ import { join } from 'node:path'
 import { homedir } from 'node:os'
 import * as zlib from 'node:zlib'
 
-const HOME = process.env.DSH_HOME ?? join(homedir(), '.dsh')
+// ?? 只挡 null/undefined：DSH_HOME 被设成空串时会得到相对路径，所有文件落进 cwd。
+// Desktop 没有 DSH_HOME（cwd 是 profile 目录），ACL 里也可能出现空串，所以两者都要挡。
+const DSH_HOME_ENV = process.env.DSH_HOME
+const HOME = DSH_HOME_ENV !== undefined && DSH_HOME_ENV.length > 0 ? DSH_HOME_ENV : join(homedir(), '.dsh')
 const DIR = HOME + '/diary'
 const CONFIG = join(DIR, 'extras.json')
 const KEY_FILE = join(DIR, 'archive.key')
@@ -372,3 +375,6 @@ export function archiveSummary() {
     sessions: list.slice(0, 20).map((s) => ({ session: s.session, workspace: s.workspace, sealed: s.sealed }))
   }
 }
+
+/** 给测试用的钩子：解码与路径解析不经过 ctx。 */
+export const __test = { decodeLog, decodeZstdFrames, home, HOME }

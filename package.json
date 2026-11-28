@@ -1,6 +1,6 @@
 {
   "name": "dsh-memory",
-  "version": "2.0.3",
+  "version": "2.0.6",
   "private": true,
   "type": "module",
   "description": "A scoped memory model shared by every agent: world facts, topic lines, file work records, and the current session's direction.",
@@ -35,6 +35,7 @@
     "persona.js",
     "vivid.js",
     "dream.js",
+    "test.mjs",
     "LICENSE",
     "NOTICE"
   ],
